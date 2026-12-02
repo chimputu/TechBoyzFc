@@ -1,0 +1,149 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  FAN
+  PLAYER
+  COACH
+  ADMIN
+}
+
+enum SquadRole {
+  STARTER
+  SUBSTITUTION
+  RESERVE
+}
+
+enum MatchStatus {
+  UPCOMING
+  COMPLETED
+}
+
+model User {
+  id           String            @id @default(cuid())
+  email        String            @unique
+  name         String
+  studentId    String?           @unique
+  role         Role              @default(FAN)
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  applications JoinApplication[]
+  posts        NewsPost[]
+}
+
+model Team {
+  id        String       @id @default(cuid())
+  slug      String       @unique
+  name      String
+  tagline   String
+  blurb     String
+  coachName String
+  coachRole String
+  coachBio  String
+  players   Player[]
+  matches   Match[]
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+}
+
+model Player {
+  id              String    @id @default(cuid())
+  teamId          String
+  team            Team      @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  number          Int
+  name            String
+  position        String
+  shortPos        String
+  squadRole       SquadRole @default(STARTER)
+  programme       String
+  year            String
+  appearances     Int       @default(0)
+  seasonApps      Int       @default(0)
+  goalsOrPoints   Int       @default(0)
+  seasonGoals     Int       @default(0)
+  assistsOrBlocks Int       @default(0)
+  seasonAssists   Int       @default(0)
+  statLabels      String[]
+  imageUrl        String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@unique([teamId, number])
+}
+
+model Match {
+  id          String      @id @default(cuid())
+  teamId      String
+  team        Team        @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  competition String
+  opponent    String
+  venue       String
+  dateLabel   String
+  kickoff     String
+  status      MatchStatus @default(UPCOMING)
+  homeScore   Int?
+  awayScore   Int?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model StandingRow {
+  id          String   @id @default(cuid())
+  competition String   @default("MU League")
+  season      String   @default("2026/27")
+  pos         Int
+  teamName    String
+  played      Int      @default(0)
+  won         Int      @default(0)
+  drawn       Int      @default(0)
+  lost        Int      @default(0)
+  gd          String   @default("0")
+  points      Int      @default(0)
+  isClub      Boolean  @default(false)
+  updatedAt   DateTime @updatedAt
+}
+
+model NewsPost {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  title     String
+  tag       String
+  excerpt   String
+  body      String
+  imageUrl  String?
+  published Boolean  @default(true)
+  authorId  String?
+  author    User?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MediaItem {
+  id        String   @id @default(cuid())
+  kind      String
+  title     String
+  category  String
+  youtubeId String?
+  duration  String?
+  caption   String?
+  imageUrl  String?
+  createdAt DateTime @default(now())
+}
+
+model JoinApplication {
+  id         String   @id @default(cuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  fullName   String
+  studentId  String
+  programme  String
+  teamChoice String
+  position   String?
+  status     String   @default("PENDING")
+  createdAt  DateTime @default(now())
+}

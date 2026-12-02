@@ -23,11 +23,11 @@ export default function Home() {
         </div>
 
         <section id="live" className="border-t border-black/10 bg-white">
-          <div className="mx-auto max-w-7xl px-6 py-20">
+          <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
             <Reveal from="left">
-              <TiltCard className="rounded-2xl border border-black/15 bg-white p-8 shadow-xl transition hover:border-blue-500 md:p-10">
-                <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
-                  <div className="flex items-start gap-5">
+              <TiltCard className="rounded-2xl border border-black/15 bg-white p-5 shadow-xl transition hover:border-blue-500 sm:p-8 md:p-10">
+                <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center lg:gap-8">
+                  <div className="flex items-start gap-4 sm:gap-5">
                     <ClubCrest className="hidden h-16 w-16 shrink-0 sm:block" />
                     <div>
                       <div className="flex items-center gap-2.5">
@@ -36,7 +36,7 @@ export default function Home() {
                         Live Match Center • Next Kickoff
                       </span>
                       </div>
-                      <h2 className="mt-2.5 text-3xl font-bold md:text-4xl">
+                      <h2 className="mt-2.5 text-2xl font-bold leading-tight sm:text-3xl md:text-4xl">
                         Tech Boyz FC vs Civil &amp; Mechanical XI
                       </h2>
                       <p className="mt-2 text-sm font-semibold text-black/70">
@@ -46,7 +46,7 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-4">
+                  <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                     <div className="rounded-xl border border-black/15 bg-black/[0.02] px-5 py-3 text-center">
                       <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-black/60">
                         Competition
@@ -57,7 +57,7 @@ export default function Home() {
                     </div>
                     <Link
                         href="/teams/first-team#squad"
-                        className="rounded-full bg-black px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-blue-500"
+                        className="inline-flex min-h-11 items-center rounded-full bg-black px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-blue-500"
                     >
                       Matchday Squad
                     </Link>
@@ -75,7 +75,7 @@ export default function Home() {
         <FixturesSection />
 
         <section id="table" className="border-t border-black/10 bg-black/[0.02]">
-          <div className="mx-auto max-w-7xl px-6 py-24">
+          <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 md:py-24">
             <Reveal from="up">
               <div className="flex items-center gap-3">
                 <span className="h-0.5 w-7 bg-blue-500" />
@@ -83,48 +83,53 @@ export default function Home() {
                   2026/27 MU League Standings
                 </p>
               </div>
-              <h2 className="mt-2 text-4xl font-bold md:text-5xl">
+              <h2 className="mt-2 text-3xl font-bold sm:text-4xl md:text-5xl">
                 MU League Table
               </h2>
             </Reveal>
 
             <Reveal from="right" delay={0.1}>
-              <div className="mt-10 overflow-x-auto rounded-2xl border border-black/15 bg-white shadow-xl">
+              <div
+                tabIndex={0}
+                role="region"
+                aria-label="MU League standings"
+                className="mt-8 max-w-full overflow-x-auto overscroll-x-contain rounded-2xl border border-black/15 bg-white shadow-xl touch-pan-x sm:mt-10"
+              >
                 <table className="w-full min-w-[600px] border-collapse text-left">
                   <thead>
                   <tr className="border-b border-black/15 bg-black text-xs font-bold uppercase tracking-wider text-white">
-                    <th className="px-5 py-4">Pos</th>
-                    <th className="px-5 py-4">Club</th>
-                    <th className="px-4 py-4 text-center">P</th>
-                    <th className="px-4 py-4 text-center">W</th>
-                    <th className="px-4 py-4 text-center">D</th>
-                    <th className="px-4 py-4 text-center">L</th>
-                    <th className="px-4 py-4 text-center">GD</th>
-                    <th className="px-5 py-4 text-right">Pts</th>
+                    <th className="px-3 py-3 sm:px-5 sm:py-4">Pos</th>
+                    <th className="px-3 py-3 sm:px-5 sm:py-4">Club</th>
+                    <th className="px-3 py-3 text-center sm:px-4 sm:py-4">P</th>
+                    <th className="px-3 py-3 text-center sm:px-4 sm:py-4">W</th>
+                    <th className="px-3 py-3 text-center sm:px-4 sm:py-4">D</th>
+                    <th className="px-3 py-3 text-center sm:px-4 sm:py-4">L</th>
+                    <th className="px-3 py-3 text-center sm:px-4 sm:py-4">GD</th>
+                    <th className="px-3 py-3 text-right sm:px-5 sm:py-4">Pts</th>
                   </tr>
                   </thead>
                   <tbody>
                   {STANDINGS.map((row) => (
                       <tr
                           key={row.team}
-                          className={`border-b border-black/10 text-sm font-semibold transition ${
+                          className={`border-b border-black/10 text-xs font-semibold transition sm:text-sm ${
                               row.isClub
                                   ? "bg-blue-500 text-white"
                                   : "text-black hover:bg-black/[0.02]"
                           }`}
                       >
-                        <td className="px-5 py-4 font-mono font-bold">
+                        <td className="px-3 py-3 font-mono font-bold sm:px-5 sm:py-4">
                           {row.pos}
                         </td>
-                        <td className="px-5 py-4 font-bold">{row.team}</td>
-                        <td className="px-4 py-4 text-center">{row.played}</td>
-                        <td className="px-4 py-4 text-center">{row.won}</td>
-                        <td className="px-4 py-4 text-center">{row.drawn}</td>
-                        <td className="px-4 py-4 text-center">{row.lost}</td>
-                        <td className="px-4 py-4 text-center font-mono">
+                        <td className="px-3 py-3 font-bold sm:px-5 sm:py-4">{row.team}</td>
+                        <td className="px-3 py-3 text-center sm:px-4 sm:py-4">{row.played}</td>
+                        <td className="px-3 py-3 text-center sm:px-4 sm:py-4">{row.won}</td>
+                        <td className="px-3 py-3 text-center sm:px-4 sm:py-4">{row.drawn}</td>
+                        <td className="px-3 py-3 text-center sm:px-4 sm:py-4">{row.lost}</td>
+                        <td className="px-3 py-3 text-center font-mono sm:px-4 sm:py-4">
                           {row.gd}
                         </td>
-                        <td className="px-5 py-4 text-right font-mono text-base font-bold">
+                        <td className="px-3 py-3 text-right font-mono text-sm font-bold sm:px-5 sm:py-4 sm:text-base">
                           {row.points}
                         </td>
                       </tr>
@@ -137,7 +142,7 @@ export default function Home() {
         </section>
 
         <section id="teams" className="border-t border-black/10 bg-white">
-          <div className="mx-auto max-w-7xl px-6 py-24">
+          <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 md:py-24">
             <Reveal from="up">
               <div className="flex items-center gap-3">
                 <span className="h-0.5 w-7 bg-blue-500" />
@@ -145,13 +150,13 @@ export default function Home() {
                   Three Squads. One Crest.
                 </p>
               </div>
-              <h2 className="mt-2 text-4xl font-bold md:text-5xl">Our Teams</h2>
+              <h2 className="mt-2 text-3xl font-bold sm:text-4xl md:text-5xl">Our Teams</h2>
             </Reveal>
             <div className="mt-10 grid gap-8 md:grid-cols-3">
               {TEAMS.map((t, i) => (
                   <Reveal key={t.slug} from={t.from} delay={i * 0.1}>
                     <Link href={`/teams/${t.slug}`} className="block h-full">
-                      <TiltCard className="flex h-full flex-col justify-between rounded-2xl border border-black/15 bg-white p-8 shadow-lg transition hover:border-blue-500 hover:shadow-xl">
+                      <TiltCard className="flex h-full flex-col justify-between rounded-2xl border border-black/15 bg-white p-5 shadow-lg transition hover:border-blue-500 hover:shadow-xl sm:p-8">
                         <div>
                           <div className="flex items-center justify-between">
                             <div className="h-1.5 w-14 rounded-full bg-blue-500" />
@@ -159,7 +164,7 @@ export default function Home() {
                           {t.squad.length} Players
                         </span>
                           </div>
-                          <h3 className="mt-6 text-3xl font-bold">{t.name}</h3>
+                          <h3 className="mt-5 text-2xl font-bold sm:mt-6 sm:text-3xl">{t.name}</h3>
                           <p className="mt-3 text-base leading-relaxed text-black/75">
                             {t.blurb}
                           </p>
@@ -183,7 +188,7 @@ export default function Home() {
         </div>
 
         <section id="about" className="border-t border-black/10 bg-white">
-          <div className="mx-auto max-w-7xl px-6 py-24">
+          <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 md:py-24">
             <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
               <Reveal from="left">
                 <div className="flex items-center gap-3">
@@ -192,7 +197,7 @@ export default function Home() {
                     Identity &amp; Heritage
                   </p>
                 </div>
-                <h2 className="mt-2 text-4xl font-bold md:text-5xl">
+                <h2 className="mt-2 text-3xl font-bold sm:text-4xl md:text-5xl">
                   About Tech Boyz FC
                 </h2>
                 <p className="mt-5 text-base leading-relaxed text-black/80">
@@ -210,33 +215,33 @@ export default function Home() {
               </Reveal>
 
               <Reveal from="right" delay={0.1}>
-                <div className="grid grid-cols-2 gap-6">
-                  <TiltCard className="rounded-2xl border border-black/15 bg-white p-6 shadow-lg transition hover:border-blue-500">
-                    <p className="font-display text-4xl font-bold text-blue-500">
+                <div className="grid grid-cols-2 gap-3 sm:gap-6">
+                  <TiltCard className="rounded-2xl border border-black/15 bg-white p-4 shadow-lg transition hover:border-blue-500 sm:p-6">
+                    <p className="font-display text-3xl font-bold text-blue-500 sm:text-4xl">
                       3
                     </p>
                     <p className="mt-1 text-xs font-bold uppercase tracking-wider">
                       Competitive Squads
                     </p>
                   </TiltCard>
-                  <TiltCard className="rounded-2xl border border-black/15 bg-white p-6 shadow-lg transition hover:border-blue-500">
-                    <p className="font-display text-4xl font-bold text-black">
+                  <TiltCard className="rounded-2xl border border-black/15 bg-white p-4 shadow-lg transition hover:border-blue-500 sm:p-6">
+                    <p className="font-display text-3xl font-bold text-black sm:text-4xl">
                       3
                     </p>
                     <p className="mt-1 text-xs font-bold uppercase tracking-wider">
                       MU Competitions
                     </p>
                   </TiltCard>
-                  <TiltCard className="rounded-2xl border border-black/15 bg-white p-6 shadow-lg transition hover:border-blue-500">
-                    <p className="font-display text-4xl font-bold text-black">
+                  <TiltCard className="rounded-2xl border border-black/15 bg-white p-4 shadow-lg transition hover:border-blue-500 sm:p-6">
+                    <p className="font-display text-3xl font-bold text-black sm:text-4xl">
                       2026
                     </p>
                     <p className="mt-1 text-xs font-bold uppercase tracking-wider">
                       Year Established
                     </p>
                   </TiltCard>
-                  <TiltCard className="rounded-2xl border border-blue-500 bg-blue-500 p-6 text-white shadow-lg">
-                    <p className="font-display text-4xl font-bold">#1</p>
+                  <TiltCard className="rounded-2xl border border-blue-500 bg-blue-500 p-4 text-white shadow-lg sm:p-6">
+                    <p className="font-display text-3xl font-bold sm:text-4xl">#1</p>
                     <p className="mt-1 text-xs font-bold uppercase tracking-wider">
                       MU League Leaders
                     </p>
@@ -248,12 +253,12 @@ export default function Home() {
         </section>
 
         <section id="join" className="border-t border-black/10 bg-blue-500 text-white">
-          <div className="mx-auto max-w-7xl px-6 py-24 text-center">
+          <div className="mx-auto max-w-7xl px-4 py-14 text-center sm:px-6 sm:py-20 md:py-24">
             <Reveal from="down">
               <p className="font-mono text-xs font-bold uppercase tracking-widest text-white/85">
                 Player Recruitment
               </p>
-              <h2 className="mt-2 text-4xl font-bold md:text-5xl">
+              <h2 className="mt-2 text-3xl font-bold sm:text-4xl md:text-5xl">
                 Want to play for us?
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-base text-white/95">
@@ -262,7 +267,7 @@ export default function Home() {
               </p>
               <a
                   href="#contact"
-                  className="mt-8 inline-block rounded-full bg-white px-8 py-3.5 text-sm font-bold uppercase tracking-wider text-black shadow-lg transition hover:bg-black hover:text-white"
+                  className="mt-8 inline-flex min-h-12 items-center rounded-full bg-white px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-black shadow-lg transition hover:bg-black hover:text-white"
               >
                 Apply to play
               </a>
@@ -271,9 +276,9 @@ export default function Home() {
         </section>
 
         <section id="contact" className="border-t border-black/10 bg-white">
-          <div className="mx-auto max-w-7xl px-6 py-20">
+          <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
             <Reveal from="up">
-              <div className="grid gap-8 rounded-2xl border border-black/15 bg-white p-8 shadow-xl md:grid-cols-3 md:p-10">
+              <div className="grid gap-6 rounded-2xl border border-black/15 bg-white p-5 shadow-xl sm:p-8 md:grid-cols-3 md:gap-8 md:p-10">
                 <div>
                   <div className="flex items-center gap-2.5">
                     <span className="h-0.5 w-6 bg-blue-500" />
@@ -281,7 +286,7 @@ export default function Home() {
                       Contact &amp; Training Ground
                     </p>
                   </div>
-                  <h2 className="mt-2 text-3xl font-bold">Get In Touch</h2>
+                  <h2 className="mt-2 text-2xl font-bold sm:text-3xl">Get In Touch</h2>
                 </div>
                 <div>
                   <p className="font-mono text-xs font-bold uppercase tracking-wider text-black/50">

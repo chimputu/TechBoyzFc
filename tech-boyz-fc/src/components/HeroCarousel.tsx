@@ -110,7 +110,7 @@ export function HeroCarousel() {
                 </motion.div>
             </AnimatePresence>
 
-            <div className="relative z-10 mx-auto max-w-7xl px-6 py-14 md:py-16">
+            <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 md:py-16">
                 <div className="grid items-center gap-8 lg:grid-cols-12">
                     <div className="lg:col-span-8">
                         <AnimatePresence mode="wait">
@@ -121,7 +121,7 @@ export function HeroCarousel() {
                                 exit={{ opacity: 0, x: 20 }}
                                 transition={{ duration: 0.4, ease: "easeOut" }}
                             >
-                                <h1 className="text-4xl font-bold leading-none md:text-6xl">
+                                <h1 className="text-3xl font-bold leading-tight sm:text-4xl md:text-6xl md:leading-none">
                                     {current.headlineTop}
                                     <br />
                                     {current.headlineBottom}
@@ -133,13 +133,13 @@ export function HeroCarousel() {
                                 <div className="mt-7 flex flex-wrap items-center gap-3">
                                     <Link
                                         href={current.primaryHref}
-                                        className="rounded-full bg-white px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-black shadow-md transition hover:bg-black hover:text-white"
+                                        className="inline-flex min-h-11 items-center rounded-full bg-white px-4 py-3 text-[11px] font-bold uppercase tracking-wide text-black shadow-md transition hover:bg-black hover:text-white sm:px-6 sm:text-xs sm:tracking-wider"
                                     >
                                         {current.primaryLabel}
                                     </Link>
                                     <Link
                                         href={current.secondaryHref}
-                                        className="rounded-full border border-white/80 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-white hover:text-black"
+                                        className="inline-flex min-h-11 items-center rounded-full border border-white/80 px-4 py-3 text-[11px] font-bold uppercase tracking-wide text-white transition hover:bg-white hover:text-black sm:px-6 sm:text-xs sm:tracking-wider"
                                     >
                                         {current.secondaryLabel}
                                     </Link>

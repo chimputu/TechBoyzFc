@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@jetbrains/junie": "^3110.7.0"
+  }
+}

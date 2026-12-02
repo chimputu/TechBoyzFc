@@ -19,7 +19,7 @@ export function NewsSection() {
 
     return (
         <section id="news" className="border-t border-black/10 bg-white">
-            <div className="mx-auto max-w-7xl px-6 py-24">
+            <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 md:py-24">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                     <Reveal from="left">
                         <div className="flex items-center gap-3">
@@ -28,7 +28,7 @@ export function NewsSection() {
                                 Latest Dispatches
                             </p>
                         </div>
-                        <h2 className="mt-2 text-4xl font-bold md:text-5xl">
+                        <h2 className="mt-2 text-3xl font-bold sm:text-4xl md:text-5xl">
                             Latest From Tech Boyz
                         </h2>
                     </Reveal>
@@ -40,7 +40,7 @@ export function NewsSection() {
                                 e.preventDefault();
                                 setSelected(featured);
                             }}
-                            className="font-mono text-xs font-bold uppercase tracking-widest text-blue-500 transition hover:text-black"
+                            className="inline-flex min-h-11 items-center font-mono text-xs font-bold uppercase tracking-widest text-blue-500 transition hover:text-black"
                         >
                             ALL NEWS →
                         </Link>
@@ -50,7 +50,7 @@ export function NewsSection() {
                 <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-stretch">
                     <div className="lg:col-span-6">
                         <Reveal from="left" className="h-full">
-                            <TiltCard className="group relative flex h-full min-h-[430px] flex-col justify-end overflow-hidden rounded-2xl border border-black/15 bg-black text-white shadow-xl transition hover:border-blue-500">
+                            <TiltCard className="group relative flex h-full min-h-[360px] flex-col justify-end overflow-hidden rounded-2xl border border-black/15 bg-black text-white shadow-xl transition hover:border-blue-500 sm:min-h-[430px]">
                                 {featured.imageUrl ? (
                                     <img
                                         src={featured.imageUrl}
@@ -74,12 +74,12 @@ export function NewsSection() {
 
                                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent" />
 
-                                <div className="relative z-10 p-7 sm:p-9">
+                                <div className="relative z-10 p-5 sm:p-9">
                   <span className="inline-block rounded-md bg-blue-500 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-white">
                     {featured.category}
                   </span>
 
-                                    <h3 className="mt-4 text-3xl font-bold leading-tight text-white sm:text-4xl">
+                                    <h3 className="mt-4 text-2xl font-bold leading-tight text-white sm:text-4xl">
                                         {featured.title}
                                     </h3>
 
@@ -90,7 +90,7 @@ export function NewsSection() {
                                     <button
                                         type="button"
                                         onClick={() => setSelected(featured)}
-                                        className="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-widest text-blue-500 transition hover:text-white"
+                                        className="mt-5 inline-flex min-h-11 items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-widest text-blue-500 transition hover:text-white"
                                     >
                                         READ MORE →
                                     </button>
@@ -103,7 +103,7 @@ export function NewsSection() {
                         {sideItems.map((item, idx) => (
                             <Reveal key={item.id} from="right" delay={idx * 0.08}>
                                 <div className="group flex items-center gap-4 rounded-2xl border border-black/15 bg-white p-4 shadow-md transition hover:border-blue-500 hover:shadow-lg sm:gap-5">
-                                    <div className="relative h-24 w-28 shrink-0 overflow-hidden rounded-xl bg-blue-500 sm:h-28 sm:w-36">
+                                    <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-blue-500 sm:h-28 sm:w-36">
                                         {item.imageUrl ? (
                                             <img
                                                 src={item.imageUrl}
@@ -133,7 +133,7 @@ export function NewsSection() {
                                         <button
                                             type="button"
                                             onClick={() => setSelected(item)}
-                                            className="mt-2 inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-widest text-blue-500 transition hover:text-black"
+                                            className="mt-2 inline-flex min-h-11 items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-widest text-blue-500 transition hover:text-black"
                                         >
                                             READ MORE →
                                         </button>
@@ -152,7 +152,7 @@ export function NewsSection() {
                 >
                     <div
                         onClick={(e) => e.stopPropagation()}
-                        className="w-full max-w-xl rounded-2xl border border-black/15 bg-white p-7 shadow-2xl sm:p-8"
+                        className="max-h-[calc(100dvh-2rem)] w-full max-w-xl overflow-y-auto rounded-2xl border border-black/15 bg-white p-5 shadow-2xl sm:p-8"
                     >
                         <div className="flex items-center justify-between gap-3">
               <span className="rounded-full bg-blue-500 px-3 py-1 font-mono text-xs font-bold uppercase text-white">
@@ -163,7 +163,7 @@ export function NewsSection() {
               </span>
                         </div>
 
-                        <h3 className="mt-4 text-3xl font-bold leading-tight text-black">
+                        <h3 className="mt-4 text-2xl font-bold leading-tight text-black sm:text-3xl">
                             {selected.title}
                         </h3>
 

@@ -12,23 +12,23 @@ export function FixturesSection() {
 
     return (
         <section id="fixtures" className="border-t border-black/10 bg-white">
-            <div className="mx-auto max-w-7xl px-6 py-24">
+            <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 md:py-24">
                 <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                     <Reveal from="left">
                         <p className="font-mono text-xs font-bold uppercase tracking-widest text-blue-500">
                             Match Center
                         </p>
-                        <h2 className="mt-2 text-4xl font-bold md:text-5xl">
+                        <h2 className="mt-2 text-3xl font-bold sm:text-4xl md:text-5xl">
                             Fixtures &amp; Results
                         </h2>
                     </Reveal>
 
                     <Reveal from="right">
-                        <div className="inline-flex rounded-full border border-black/20 p-1">
+                        <div className="inline-flex max-w-full rounded-full border border-black/20 p-1">
                             <button
                                 type="button"
                                 onClick={() => setTab("upcoming")}
-                                className={`rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wider transition ${
+                                className={`min-h-11 rounded-full px-3 py-2 text-[10px] font-bold uppercase tracking-wide transition sm:px-5 sm:text-xs sm:tracking-wider ${
                                     tab === "upcoming"
                                         ? "bg-black text-white"
                                         : "text-black hover:text-blue-500"
@@ -39,7 +39,7 @@ export function FixturesSection() {
                             <button
                                 type="button"
                                 onClick={() => setTab("completed")}
-                                className={`rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wider transition ${
+                                className={`min-h-11 rounded-full px-3 py-2 text-[10px] font-bold uppercase tracking-wide transition sm:px-5 sm:text-xs sm:tracking-wider ${
                                     tab === "completed"
                                         ? "bg-blue-500 text-white"
                                         : "text-black hover:text-blue-500"
@@ -51,7 +51,7 @@ export function FixturesSection() {
                     </Reveal>
                 </div>
 
-                <div className="mt-12 grid gap-8 md:grid-cols-3">
+                <div className="mt-8 grid gap-6 md:mt-12 md:grid-cols-3 md:gap-8">
                     {filtered.map((match, i) => {
                         const directions = ["left", "up", "right"] as const;
                         return (
@@ -60,7 +60,7 @@ export function FixturesSection() {
                                 from={directions[i % 3]}
                                 delay={i * 0.08}
                             >
-                                <TiltCard className="flex h-full flex-col justify-between rounded-2xl border border-black/15 bg-white p-7 shadow-xl transition hover:border-blue-500">
+                                <TiltCard className="flex h-full flex-col justify-between rounded-2xl border border-black/15 bg-white p-5 shadow-xl transition hover:border-blue-500 sm:p-7">
                                     <div>
                                         <div className="flex items-center justify-between gap-2">
                                             <Link
@@ -69,7 +69,7 @@ export function FixturesSection() {
                                             >
                                                 {match.teamName}
                                             </Link>
-                                            <span className="font-mono text-xs font-bold text-black/60">
+                                            <span className="font-mono text-[10px] font-bold text-black/60 sm:text-xs">
                         {match.dateLabel}
                       </span>
                                         </div>
@@ -80,7 +80,7 @@ export function FixturesSection() {
 
                                         <div className="mt-5 space-y-3 border-y border-black/10 py-5">
                                             <div className="flex items-center justify-between">
-                        <span className="text-lg font-bold">
+                        <span className="max-w-[72%] break-words text-base font-bold sm:max-w-none sm:text-lg">
                           Tech Boyz FC
                         </span>
                                                 {match.status === "completed" ? (
@@ -95,7 +95,7 @@ export function FixturesSection() {
                                             </div>
 
                                             <div className="flex items-center justify-between">
-                        <span className="text-lg font-bold text-black/80">
+                        <span className="max-w-[72%] break-words text-base font-bold text-black/80 sm:max-w-none sm:text-lg">
                           {match.opponent}
                         </span>
                                                 {match.status === "completed" ? (
@@ -111,7 +111,7 @@ export function FixturesSection() {
                                         </div>
                                     </div>
 
-                                    <div className="mt-5 flex items-center justify-between text-xs font-bold text-black/70">
+                                    <div className="mt-5 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-black/70">
                                         <span>{match.venue}</span>
                                         <span className="font-mono text-blue-500">
                       {match.status === "completed" ? "FT" : match.kickoff}

@@ -91,11 +91,11 @@ export function TacticalPitch({
                         style={{ left: `${x}%`, top: `${y}%` }}
                         className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
                     >
-                        <div className="flex w-24 flex-col items-center rounded-xl border border-white/35 bg-black/85 px-2 py-2 text-center shadow-lg backdrop-blur-sm sm:w-32 sm:px-3 sm:py-2.5">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-500 font-display text-xs font-bold text-white sm:h-8 sm:w-8 sm:text-sm">
+                        <div className="flex w-[clamp(4rem,22vw,5.5rem)] flex-col items-center rounded-xl border border-white/35 bg-black/85 px-1 py-1.5 text-center shadow-lg backdrop-blur-sm sm:w-32 sm:px-3 sm:py-2.5">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-500 font-display text-[11px] font-bold text-white sm:h-8 sm:w-8 sm:text-sm">
                 {player.number}
               </span>
-                            <p className="mt-1 w-full truncate text-[11px] font-bold text-white sm:text-xs">
+                            <p className="mt-1 w-full truncate text-[9px] font-bold text-white sm:text-xs">
                                 {player.name}
                             </p>
                             <span className="font-mono text-[9px] font-bold uppercase text-blue-500 sm:text-[10px]">
@@ -327,11 +327,11 @@ export function TacticalPitch({
                     style={{ left: `${x}%`, top: `${y}%` }}
                     className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
                 >
-                    <div className="flex w-24 flex-col items-center rounded-xl border border-white/35 bg-black/85 px-2 py-2 text-center shadow-lg backdrop-blur-sm transition-transform duration-200 hover:scale-105 hover:border-white sm:w-32 sm:px-3 sm:py-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-500 font-display text-xs font-bold text-white sm:h-8 sm:w-8 sm:text-sm">
+                    <div className="flex w-[clamp(4.5rem,24vw,6rem)] flex-col items-center rounded-xl border border-white/35 bg-black/85 px-1.5 py-1.5 text-center shadow-lg backdrop-blur-sm transition-transform duration-200 hover:scale-105 hover:border-white sm:w-32 sm:px-3 sm:py-2.5">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-500 font-display text-[11px] font-bold text-white sm:h-8 sm:w-8 sm:text-sm">
               {player.number}
             </span>
-                        <p className="mt-1 w-full truncate text-[11px] font-bold text-white sm:text-xs">
+                        <p className="mt-1 w-full truncate text-[9px] font-bold text-white sm:text-xs">
                             {player.name}
                         </p>
                         <span className="font-mono text-[9px] font-bold uppercase text-blue-500 sm:text-[10px]">

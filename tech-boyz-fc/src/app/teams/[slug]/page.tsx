@@ -23,9 +23,18 @@ function SquadImageCard({
 }) {
     return (
         <div
-            onMouseEnter={onToggle}
             onClick={onToggle}
-            className="group relative h-[430px] w-[285px] shrink-0 snap-start cursor-pointer overflow-hidden rounded-2xl border border-black/15 bg-blue-500 text-white shadow-xl transition hover:border-blue-500 sm:w-full"
+            onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    onToggle();
+                }
+            }}
+            role="button"
+            tabIndex={0}
+            aria-label={`Toggle stats for ${player.name}`}
+            aria-expanded={isOpen}
+            className="group relative h-[430px] w-[285px] shrink-0 snap-start cursor-pointer overflow-hidden rounded-2xl border border-black/15 bg-blue-500 text-white shadow-xl transition hover:border-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:w-full"
         >
             <div className="relative flex h-full w-full flex-col items-center justify-center bg-blue-500">
         <span className="font-display pointer-events-none select-none text-[185px] font-bold leading-none text-white/20 transition-transform duration-500 group-hover:scale-110">
@@ -63,7 +72,7 @@ function SquadImageCard({
                     className={`transition-transform duration-300 ease-out ${
                         isOpen
                             ? "-translate-y-2"
-                            : "translate-y-0 group-hover:-translate-y-2"
+                            : "translate-y-0 md:group-hover:-translate-y-2"
                     }`}
                 >
                     <h3 className="text-3xl font-bold leading-none text-white">
@@ -81,7 +90,7 @@ function SquadImageCard({
                     className={`grid transition-all duration-300 ease-out ${
                         isOpen
                             ? "mt-4 grid-rows-[1fr] opacity-100"
-                            : "mt-0 grid-rows-[0fr] opacity-0 group-hover:mt-4 group-hover:grid-rows-[1fr] group-hover:opacity-100"
+                            : "mt-0 grid-rows-[0fr] opacity-0 md:group-hover:mt-4 md:group-hover:grid-rows-[1fr] md:group-hover:opacity-100"
                     }`}
                 >
                     <div className="overflow-hidden border-t border-white/25 pt-4">
@@ -146,7 +155,7 @@ function SquadCarouselGrid({
     return (
         <div
             onMouseLeave={() => setActiveId(null)}
-            className="mt-8 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 lg:grid-cols-3 xl:grid-cols-4"
+            className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-smooth pb-4 touch-pan-x sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:pb-0 sm:touch-auto lg:grid-cols-3 xl:grid-cols-4"
         >
             {players.map((player) => (
                 <SquadImageCard
@@ -183,7 +192,7 @@ export default function TeamPage() {
     return (
         <main className="bg-white text-black">
             <section className="bg-blue-500 text-white">
-                <div className="mx-auto max-w-7xl px-6 py-20">
+                <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
                     <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
                         <Reveal from="left">
                             <div className="flex flex-wrap items-center gap-3 font-mono text-xs font-bold uppercase tracking-widest">
@@ -196,10 +205,10 @@ export default function TeamPage() {
                             <p className="mt-6 font-mono text-xs font-bold uppercase tracking-widest">
                                 {team.tagline}
                             </p>
-                            <h1 className="mt-2 text-5xl font-bold md:text-6xl">
+                            <h1 className="mt-2 text-4xl font-bold sm:text-5xl md:text-6xl">
                                 {team.name}
                             </h1>
-                            <p className="mt-4 max-w-2xl text-lg text-white/95">
+                            <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/95 sm:text-lg">
                                 {team.blurb}
                             </p>
 
@@ -208,7 +217,7 @@ export default function TeamPage() {
                                     <Link
                                         key={item.slug}
                                         href={`/teams/${item.slug}`}
-                                        className={`rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wider transition ${
+                                        className={`inline-flex min-h-11 items-center rounded-full px-4 py-2 text-[10px] font-bold uppercase tracking-wide transition sm:px-5 sm:text-xs sm:tracking-wider ${
                                             item.slug === team.slug
                                                 ? "bg-black text-white"
                                                 : "bg-white text-black hover:bg-black hover:text-white"
@@ -232,15 +241,15 @@ export default function TeamPage() {
                 </div>
             </section>
 
-            <section className="mx-auto max-w-7xl px-6 py-20">
+            <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
                 <Reveal from="right">
-                    <TiltCard className="rounded-2xl border border-black/15 bg-white p-8 shadow-xl transition hover:border-blue-500">
+                    <TiltCard className="rounded-2xl border border-black/15 bg-white p-5 shadow-xl transition hover:border-blue-500 sm:p-8">
                         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
                             <div>
                 <span className="rounded-full bg-blue-500 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
                   Technical Bench
                 </span>
-                                <h2 className="mt-4 text-3xl font-bold">{team.coach.name}</h2>
+                                <h2 className="mt-4 text-2xl font-bold sm:text-3xl">{team.coach.name}</h2>
                                 <p className="mt-1 text-sm font-bold text-blue-500">
                                     {team.coach.role}
                                 </p>
@@ -255,7 +264,7 @@ export default function TeamPage() {
             </section>
 
             <section className="border-t border-black/10 bg-black/[0.02]">
-                <div className="mx-auto max-w-7xl px-6 py-20">
+                <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
                     <Reveal from="up">
                         <div className="flex items-center gap-3">
                             <span className="h-0.5 w-7 bg-blue-500" />
@@ -263,7 +272,7 @@ export default function TeamPage() {
                                 Matchday Tactical Shape
                             </p>
                         </div>
-                        <h2 className="mt-2 text-3xl font-bold md:text-4xl">
+                        <h2 className="mt-2 text-2xl font-bold sm:text-3xl md:text-4xl">
                             {team.slug === "volleyball"
                                 ? "Starting Court Rotation"
                                 : "4-3-3 Starting Formation"}
@@ -280,15 +289,15 @@ export default function TeamPage() {
             </section>
 
             <section id="squad" className="border-t border-black/10 bg-white">
-                <div className="mx-auto max-w-7xl px-6 py-20">
+                <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
                     <Reveal from="up">
                         <div className="flex flex-wrap items-end justify-between gap-4">
                             <div>
-                                <p className="font-mono text-xs font-bold uppercase tracking-widest text-blue-500">
-                                    Starting Lineup ({starters.length} Players) • Hover Card For
+                                <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-blue-500 sm:text-xs">
+                                    Starting Lineup ({starters.length} Players) • Tap or Hover for
                                     Stats
                                 </p>
-                                <h2 className="mt-2 text-4xl font-bold md:text-5xl">
+                                <h2 className="mt-2 text-3xl font-bold sm:text-4xl md:text-5xl">
                                     {team.name} Starting Squad
                                 </h2>
                             </div>
@@ -323,10 +332,10 @@ export default function TeamPage() {
                 id="substitutions"
                 className="border-t border-black/10 bg-black/[0.02]"
             >
-                <div className="mx-auto max-w-7xl px-6 py-20">
+                <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
                     <Reveal from="left">
                         <p className="font-mono text-xs font-bold uppercase tracking-widest text-blue-500">
-                            Matchday Bench ({substitutions.length} Players) • Hover Card For
+                            Matchday Bench ({substitutions.length} Players) • Tap or Hover for
                             Stats
                         </p>
                         <h2 className="mt-2 text-3xl font-bold md:text-4xl">
@@ -344,7 +353,7 @@ export default function TeamPage() {
             </section>
 
             <section id="reserves" className="border-t border-black/10 bg-white">
-                <div className="mx-auto max-w-7xl px-6 py-20">
+                <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
                     <Reveal from="right">
                         <p className="font-mono text-xs font-bold uppercase tracking-widest text-blue-500">
                             Extended Squad ({reserves.length} Players) • Hover Card For Stats

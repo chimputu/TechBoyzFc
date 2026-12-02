@@ -10,7 +10,7 @@ export function MediaSection() {
 
     return (
         <section id="media" className="border-t border-black/10 bg-white">
-            <div className="mx-auto max-w-7xl px-6 py-20">
+            <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
                 <Reveal from="up">
                     <div className="flex items-center justify-between gap-4">
                         <div>
@@ -20,19 +20,19 @@ export function MediaSection() {
                                     Tech Boyz TV &amp; Gallery
                                 </p>
                             </div>
-                            <h2 className="mt-2 text-3xl font-bold md:text-4xl">Club Media</h2>
+                            <h2 className="mt-2 text-2xl font-bold sm:text-3xl md:text-4xl">Club Media</h2>
                         </div>
-                        <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-black/50">
+                        <span className="shrink-0 font-mono text-[9px] font-bold uppercase tracking-wide text-black/50 sm:text-[11px] sm:tracking-wider">
               Scroll Carousel →
             </span>
                     </div>
                 </Reveal>
 
-                <div className="mt-8 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4">
+                <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-smooth pb-4 touch-pan-x sm:gap-6">
                     {VIDEOS.map((video, i) => (
                         <div
                             key={video.id}
-                            className="w-[310px] shrink-0 snap-start sm:w-[360px]"
+                            className="w-[min(310px,calc(100vw-2rem))] shrink-0 snap-start sm:w-[360px]"
                         >
                             <Reveal from={i % 2 === 0 ? "left" : "right"} delay={i * 0.06}>
                                 <TiltCard className="overflow-hidden rounded-2xl border border-black/15 bg-white shadow-md transition hover:border-blue-500 hover:shadow-lg">
@@ -56,7 +56,7 @@ export function MediaSection() {
                                                     alt={video.title}
                                                     className="h-full w-full object-cover opacity-90 transition group-hover:scale-105"
                                                 />
-                                                <span className="absolute flex h-12 w-12 items-center justify-center rounded-full bg-blue-500 font-mono text-[11px] font-bold uppercase text-white shadow-md transition group-hover:bg-black">
+                                                <span className="absolute flex h-14 w-14 items-center justify-center rounded-full bg-blue-500 font-mono text-[11px] font-bold uppercase text-white shadow-md transition group-hover:bg-black">
                           Play
                         </span>
                                                 <span className="font-mono absolute bottom-2.5 right-2.5 rounded bg-black/80 px-2 py-0.5 text-[11px] font-bold text-white">

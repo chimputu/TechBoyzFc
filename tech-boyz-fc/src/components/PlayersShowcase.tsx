@@ -16,19 +16,19 @@ export function PlayersShowcase() {
             id="players"
             className="overflow-hidden border-t border-black/10 bg-white"
         >
-            <div className="mx-auto max-w-7xl px-6 pt-20 pb-10">
+            <div className="mx-auto max-w-7xl px-4 pt-14 pb-8 sm:px-6 sm:pt-20 sm:pb-10">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                     <Reveal from="left">
-                        <p className="font-mono text-xs font-bold uppercase tracking-widest text-blue-500">
-                            First Team • Hover Card For Stats
+                        <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-blue-500 sm:text-xs">
+                            First Team • Tap or Hover for Stats
                         </p>
-                        <h2 className="mt-2 text-4xl font-bold md:text-5xl">Players</h2>
+                        <h2 className="mt-2 text-3xl font-bold sm:text-4xl md:text-5xl">Players</h2>
                     </Reveal>
 
                     <Reveal from="right">
                         <Link
                             href="/teams/first-team#squad"
-                            className="rounded-full border border-black/20 px-5 py-2 font-mono text-xs font-bold uppercase tracking-widest text-black transition hover:border-blue-500 hover:bg-blue-500 hover:text-white"
+                            className="inline-flex min-h-11 items-center rounded-full border border-black/20 px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-widest text-black transition hover:border-blue-500 hover:bg-blue-500 hover:text-white sm:px-5 sm:text-xs"
                         >
                             Full Squad →
                         </Link>
@@ -36,8 +36,8 @@ export function PlayersShowcase() {
                 </div>
             </div>
 
-            <div className="relative w-full overflow-hidden pb-20">
-                <div className="animate-marquee-ltr gap-6 px-3">
+            <div className="relative w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-smooth pb-14 touch-pan-x sm:pb-20 md:overflow-hidden md:snap-none md:touch-auto">
+                <div className="animate-marquee-ltr gap-4 px-4 max-md:animate-none md:gap-6 md:px-3">
                     {loopPlayers.map((player, idx) => {
                         const cardKey = `${player.id}-${idx}`;
                         const isOpen = activeKey === cardKey;
@@ -45,12 +45,20 @@ export function PlayersShowcase() {
                         return (
                             <div
                                 key={cardKey}
-                                onMouseEnter={() => setActiveKey(cardKey)}
-                                onMouseLeave={() => setActiveKey(null)}
                                 onClick={() =>
                                     setActiveKey((prev) => (prev === cardKey ? null : cardKey))
                                 }
-                                className="group relative h-[420px] w-[285px] shrink-0 cursor-pointer overflow-hidden rounded-2xl border border-black/15 bg-blue-500 text-white shadow-xl sm:w-[300px]"
+                                onKeyDown={(event) => {
+                                    if (event.key === "Enter" || event.key === " ") {
+                                        event.preventDefault();
+                                        setActiveKey((prev) => (prev === cardKey ? null : cardKey));
+                                    }
+                                }}
+                                role="button"
+                                tabIndex={0}
+                                aria-label={`Toggle stats for ${player.name}`}
+                                aria-expanded={isOpen}
+                                className="group relative h-[420px] w-[285px] shrink-0 snap-start cursor-pointer overflow-hidden rounded-2xl border border-black/15 bg-blue-500 text-white shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:w-[300px]"
                             >
                                 <div className="relative flex h-full w-full flex-col items-center justify-center bg-blue-500">
                   <span className="font-display pointer-events-none select-none text-[185px] font-bold leading-none text-white/20 transition-transform duration-500 group-hover:scale-110">
@@ -83,7 +91,7 @@ export function PlayersShowcase() {
                                         className={`transition-transform duration-300 ease-out ${
                                             isOpen
                                                 ? "-translate-y-2"
-                                                : "translate-y-0 group-hover:-translate-y-2"
+                                                : "translate-y-0 md:group-hover:-translate-y-2"
                                         }`}
                                     >
                                         <h3 className="text-3xl font-bold leading-none text-white">
@@ -98,7 +106,7 @@ export function PlayersShowcase() {
                                         className={`grid transition-all duration-300 ease-out ${
                                             isOpen
                                                 ? "mt-4 grid-rows-[1fr] opacity-100"
-                                                : "mt-0 grid-rows-[0fr] opacity-0 group-hover:mt-4 group-hover:grid-rows-[1fr] group-hover:opacity-100"
+                                                : "mt-0 grid-rows-[0fr] opacity-0 md:group-hover:mt-4 md:group-hover:grid-rows-[1fr] md:group-hover:opacity-100"
                                         }`}
                                     >
                                         <div className="overflow-hidden border-t border-white/25 pt-4">

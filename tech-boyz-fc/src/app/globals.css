@@ -32,12 +32,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
   }
 
   body {
     background-color: var(--color-white);
     color: var(--color-black);
     font-family: var(--font-sans);
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4 {
